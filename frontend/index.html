@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>IP Analyzer</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/heroicons@2.1.1/dist/24/outline/index.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="bg-gray-900 text-green-400 min-h-screen">
+
+    <header class="text-center py-8">
+        <h1 class="text-4xl font-bold text-indigo-400">
+            Analizador de Direcciones IP Privadas
+        </h1>
+        <p class="mt-2 text-gray-400">
+            FastAPI · Frontend en JavaScript · Validación CIDR
+        </p>
+    </header>
+
+    <main class="max-w-xl mx-auto px-4">
+        <section class="bg-gray-800 rounded-xl p-6 shadow-lg">
+            <form id="ip-form" class="space-y-6">
+
+                <fieldset class="grid grid-cols-9 items-center text-center gap-2">
+
+                    <input type="text" min="0" max="255" class="bg-gray-900 text-green-400 p-2 rounded"
+                        placeholder="10">
+
+                    <span class="text-xl text-gray-400">.</span>
+
+                    <input type="text" min="0" max="255" class="bg-gray-900 text-green-400 p-2 rounded"
+                        placeholder="10">
+
+                    <span class="text-xl text-gray-400">.</span>
+
+                    <input type="text" min="0" max="255" class="bg-gray-900 text-green-400 p-2 rounded" placeholder="1">
+
+                    <span class="text-xl text-gray-400">.</span>
+
+                    <input type="text" min="0" max="255" class="bg-gray-900 text-green-400 p-2 rounded" placeholder="1">
+
+                    <span class="text-xl text-gray-400">/</span>
+
+                    <input type="text" min="1" max="32" class="bg-gray-900 text-indigo-400 p-2 rounded"
+                        placeholder="24">
+
+                </fieldset>
+
+                <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded font-semibold">
+                    Analizar IP
+                </button>
+
+            </form>
+        </section>
+
+
+        <section class="mt-8 text-center">
+            <span id="status-indicator" class="inline-block w-6 h-6 rounded-full bg-gray-600"></span>
+        </section>
+
+        <section id="result" class="mt-6 bg-gray-800 p-6 rounded-xl shadow-lg opacity-0 scale-95 transition-all duration-300 hidden">
+            <pre class="text-sm text-gray-300 whitespace-pre-wrap"></pre>
+        </section>
+    </main>
+
+    <footer class="text-center text-gray-500 py-6 text-sm">
+        Desarrolla · Matías Santos
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Notify.js -->
+    <script src="https://cdn.jsdelivr.net/npm/notifyjs-browser/dist/notify.js"></script>
+    <!-- Tu JS -->
+    <script src="main.js"></script>
+</body>
+
+</html>
